@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+earth_magnetic_field_results.csv
+dist/
+build/
+*.spec
