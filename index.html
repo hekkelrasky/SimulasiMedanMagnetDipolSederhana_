@@ -115,7 +115,7 @@ td:first-child { font: 500 12.5px var(--mono); text-transform: uppercase; letter
 <script>
 // ====== ISI DI SINI ======
 const APP_URL = "https://GANTI-DENGAN-LINK-APLIKASI";                          // alamat aplikasi Flask yang sedang berjalan
-const REPO    = "https://github.com/hekkelrasky/MedanMagnetDipolSederhana";    // repositori GitHub
+const REPO    = "https://github.com/hekkelrasky/SimulasiMedanMagnetDipolSederhana_";    // repositori GitHub
 // =========================
 const CARDS = [
   { tag: "Simulasi", t: "Simulasi Interaktif", d: "Ubah lintang, bujur, dan ketinggian, lalu lihat kuat dan arah medan pada grafik 2D dan globe 3D.", b: "Buka simulasi →", app: true, primary: true },
@@ -125,6 +125,7 @@ const CARDS = [
   { tag: "Teori", t: "Rumus Model Dipol", d: "Persamaan komponen horizontal, vertikal, total, dan inklinasi, serta kaitannya dengan IGRF.", b: "Lihat rumus →", dlg: "dlg-teori" },
   { tag: "Kode", t: "Kode Program", d: "Python (Flask, NumPy) untuk perhitungan dan JavaScript (Three.js, Chart.js) untuk visualisasi.", b: "Buka repositori →", href: REPO },
   { tag: "Proyek", t: "Tentang Proyek", d: "Kode B04, tingkat ★★★. Identitas kelompok, algoritma, dataset, output, dan framework.", b: "Lihat detail →", dlg: "dlg-tentang" },
+  { tag: "Kalkulator", t: "Kalkulator Medan Magnet", d: "Hitung medan dengan model dipol sederhana dan dipol miring, lengkap dengan langkah dan diagram. Perlu Python.", b: "Unduh kalkulator →", href: "kalkulator_medan_magnet.zip" },
 ];
 const $ = id => document.getElementById(id);
 $('grid').innerHTML = CARDS.map((c, i) => `
