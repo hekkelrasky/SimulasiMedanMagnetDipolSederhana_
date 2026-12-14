@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dokumentasi Perhitungan · Simulasi Interaktif Medan Magnet Bumi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+
+
+<style>
+:root {
+  --paper: #EEEAE0;
+  --paper-2: #E4DFD2;
+  --ink: #1A1915;
+  --ink-2: #5A564C;
+  --rule: #CBC5B4;
+  --rust: #B8420F;
+  --teal: #2F5D62;
+  --dark: #14130F;
+  --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+:root { --card: #F6F3EA; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--paper); scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.55 var(--mono); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px 80px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 16px 0; border-bottom: 1px solid var(--ink); position: sticky; top: 0; background: var(--paper); z-index: 5; }
+.eyebrow { font-size: 12.5px; text-transform: uppercase; letter-spacing: .14em; color: var(--ink-2); }
+a.btn { font: 500 13px var(--mono); text-transform: uppercase; letter-spacing: .08em; padding: 11px 16px; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; }
+a.btn:hover { background: var(--ink); color: var(--paper); }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; letter-spacing: -.02em; margin: 40px 0 12px; }
+h1 em { color: var(--rust); }
+h2 { font-family: var(--serif); font-weight: 400; font-size: 2rem; margin: 54px 0 12px; padding-top: 14px; border-top: 1px solid var(--ink); }
+h2 span { color: var(--rust); margin-right: 10px; }
+p, li { font-family: var(--serif); font-size: 1.2rem; line-height: 1.5; color: #2b2a25; }
+p { margin: 10px 0; } ul { padding-left: 22px; }
+.lead { font-size: 1.4rem; color: var(--ink-2); max-width: 62ch; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; font-family: var(--serif); font-size: 1.08rem; }
+th { font: 500 12.5px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--ink-2); }
+td.n, th.n { text-align: right; white-space: nowrap; }
+.eq { font: 15px/1.7 var(--mono); background: var(--paper-2); border-left: 3px solid var(--rust); padding: 12px 16px; margin: 12px 0; overflow-x: auto; white-space: pre; }
+pre.code { font: 13.5px/1.55 var(--mono); background: #14130F; color: #EEEAE0; padding: 16px 18px; margin: 12px 0; overflow-x: auto; }
+.ex { background: var(--card); border: 1px solid var(--ink); padding: 14px 18px; margin: 12px 0; }
+.ex b { font: 500 12.5px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--teal); display: block; margin-bottom: 4px; }
+code { font: .85em var(--mono); color: var(--rust); }
+.ex .v { font-weight: 600; }
+.note { border-left: 4px solid var(--rust); background: var(--paper-2); padding: 12px 16px; margin: 14px 0; }
+@media (max-width: 640px) { .wrap { padding: 0 16px 60px; } }
+</style></head><body><div class="wrap">
+<div class="top"><span class="eyebrow">Dokumentasi · Proyek B04</span><span><a class="btn" href="index.html">← Halaman proyek</a> <a class="btn" href="flowchart.jpg">Flowchart</a></span></div>
+<h1>Dokumentasi <em>perhitungan</em> dan kode</h1>
+<p class="lead">Setiap nilai yang dihitung program: rumus, potongan kode asli, dan contoh hitung. Disusun mengikuti komponen penilaian proyek.</p>
+
+<h2><span>0</span>Peta penilaian</h2>
+<table><thead><tr><th>Komponen</th><th class="n">Bobot</th><th>Di mana dipenuhi</th></tr></thead><tbody>
+<tr><td>Perumusan masalah fisika</td><td class="n">10%</td><td>Halaman proyek (pertanyaan utama, tujuan, urgensi) dan bagian 1 sampai 3 dokumen ini.</td></tr>
+<tr><td>Perancangan algoritma</td><td class="n">15%</td><td>Flowchart Diagram 1 dan 2 (<code>/flowchart</code>), pseudocode di bagian 9.</td></tr>
+<tr><td>Implementasi Python</td><td class="n">20%</td><td><code>main.py</code> (Flask, NumPy: <code>calculate_field</code>, <code>tilted_dipole</code>, <code>design_matrix</code>, <code>analyze_points</code>, <code>geocode</code>, endpoint <code>/api/*</code>); <code>desktop/core.py</code> dan <code>desktop/GUI.py</code>.</td></tr>
+<tr><td>Pengolahan data</td><td class="n">10%</td><td>Simpan, unduh, dan statistik CSV (<code>/api/save</code>, <code>/api/history</code>); muat dan bersihkan CSV/Excel (<code>core.load_table</code>); grid data dunia (<code>core.make_grid</code>).</td></tr>
+<tr><td>Visualisasi</td><td class="n">10%</td><td>Web: grafik 2D, globe 3D, diagram inklinasi. Desktop: lima grafik, confusion matrix, feature importance.</td></tr>
+<tr><td>GUI</td><td class="n">15%</td><td>Web (Flask, Three.js, Chart.js) dan desktop Tkinter (menu, toolbar, lima tab).</td></tr>
+<tr><td>Machine Learning / analisis lanjut</td><td class="n">10%</td><td>Regresi kuadrat terkecil (<code>np.linalg.lstsq</code>) pada bagian 7; Decision Tree (<code>core.train_ml</code>) pada bagian 8.</td></tr>
+<tr><td>Validasi dan interpretasi</td><td class="n">5%</td><td>Tab Validasi vs IGRF: galat persen dan RMSE (bagian 6); cara membaca hasil (bagian 10).</td></tr>
+<tr><td>Presentasi dan demonstrasi</td><td class="n">5%</td><td>Halaman proyek ini, alur demo (bagian 11), panduan interaktif dan kuis di aplikasi web.</td></tr>
+</tbody></table>
+
+<h2><span>1</span>Konstanta dan satuan</h2>
+<table><thead><tr><th>Simbol</th><th>Nilai</th><th>Keterangan</th></tr></thead><tbody>
+<tr><td>R (EARTH_RADIUS)</td><td>6371 km</td><td>Jari-jari rata-rata Bumi.</td></tr>
+<tr><td>B₀ (EQUATOR_FIELD)</td><td>30 µT</td><td>Medan di ekuator pada permukaan, dibulatkan dari ≈ 29,8 µT (bagian 7).</td></tr>
+<tr><td>g₁⁰, g₁¹, h₁¹ (IGRF13)</td><td>−29404,8; −1450,9; 4652,5 nT</td><td>Koefisien Gauss derajat 1, IGRF-13, epoch 2020.</td></tr>
+<tr><td>1 µT</td><td>1000 nT = 10⁻⁶ T</td><td>Model A dalam µT; IGRF dan tabel validasi dalam nT lalu dikonversi.</td></tr>
+</tbody></table>
+
+<h2><span>2</span>Perumusan masalah fisika</h2>
+<p>Bumi didekati sebagai dipol magnet di pusatnya. Masalahnya: seberapa besar selisih medan hasil model dipol sederhana dengan IGRF, dan di mana selisihnya paling besar? Asumsi: Bumi berbentuk bola, dipol terpusat, tanpa variasi waktu. Batasan: bagian non-dipol (misalnya Anomali Atlantik Selatan) tidak dimodelkan.</p>
+
+<h2><span>3</span>Model A: dipol sederhana</h2>
+<div class="eq">f   = (R / (R + h))³
+B_H = B₀ · f · cos φ
+B_Z = 2 · B₀ · f · sin φ
+B   = √(B_H² + B_Z²)
+I   = atan2(B_Z, B_H)        (tan I = 2 tan φ)</div>
+<p>Kode (<code>main.py</code>, fungsi <code>calculate_field</code>):</p>
+<pre class="code">def calculate_field(latitude, altitude):
+    lat_rad = math.radians(latitude)
+    distance = EARTH_RADIUS + altitude
+    factor = (EARTH_RADIUS / distance) ** 3
+    horizontal = EQUATOR_FIELD * factor * math.cos(lat_rad)
+    vertical = 2 * EQUATOR_FIELD * factor * math.sin(lat_rad)
+    total = math.sqrt(horizontal ** 2 + vertical ** 2)
+    inclination = math.degrees(math.atan2(vertical, horizontal))
+    return horizontal, vertical, total, inclination</pre>
+<div class="ex"><b>Contoh 1: lintang −6,2°, ketinggian 0 km</b>f = 1 · cos(−6,2°) = 0.99415 · sin(−6,2°) = -0.10800<br>B_H = 30 × 0.99415 = <strong class="v">29.8245 µT</strong>; B_Z = 60 × (-0.10800) = <strong class="v">-6.4800 µT</strong><br>B = √(29.8245² + -6.4800²) = <strong class="v">30.5204 µT</strong>; I = -12.258°</div>
+<div class="ex"><b>Contoh 2: lintang 45°, ketinggian 6371 km (r = 2R)</b>f = (1/2)³ = 0,125, jadi medan tinggal 1/8 dari nilai permukaan.<br>B_H = 2.6517 µT; B_Z = 5.3033 µT; B = 5.9293 µT; I = 63.43° (sesuai tan I = 2 tan 45° = 2).</div>
+
+<h2><span>4</span>Model B: dipol miring (IGRF derajat 1)</h2>
+<p>Dengan θ = 90° − lintang, λ = bujur, dan s = g₁¹ cos λ + h₁¹ sin λ:</p>
+<div class="eq">B_r = 2f · (g₁⁰ cos θ + s sin θ)
+B_θ =  f · (g₁⁰ sin θ − s cos θ)
+B_φ =  f · (g₁¹ sin λ − h₁¹ cos λ)
+X = −B_θ (utara);  Y = B_φ (timur);  Z = −B_r (bawah)
+H = √(X² + Y²);  F = √(H² + Z²);  I = atan2(Z, H);  D = atan2(Y, X)</div>
+<pre class="code">def tilted_dipole(lat, lon, alt, g10, g11, h11):
+    &quot;&quot;&quot;Model B: dipol miring (suku derajat-1 IGRF). Mengembalikan X,Y,Z (nT) dan turunannya.&quot;&quot;&quot;
+    th, la = np.radians(90.0 - np.asarray(lat, float)), np.radians(np.asarray(lon, float))
+    f = (EARTH_RADIUS / (EARTH_RADIUS + alt)) ** 3
+    s = g11 * np.cos(la) + h11 * np.sin(la)
+    br = 2 * f * (g10 * np.cos(th) + s * np.sin(th))
+    bt = f * (g10 * np.sin(th) - s * np.cos(th))
+    bp = f * (g11 * np.sin(la) - h11 * np.cos(la))
+    x, y, z = -bt, bp, -br
+    h = np.hypot(x, y)
+    return {&quot;X&quot;: x, &quot;Y&quot;: y, &quot;Z&quot;: z, &quot;H&quot;: h, &quot;F&quot;: np.sqrt(h ** 2 + z ** 2),
+            &quot;I&quot;: np.degrees(np.arctan2(z, h)), &quot;D&quot;: np.degrees(np.arctan2(y, x))}</pre>
+<div class="ex"><b>Contoh 3: lintang −6,2°, bujur 106,8°, ketinggian 0 km (µT)</b>X = 28706.4986; Y = -44.2544; Z = -16040.9613; H = 28706.5327; F = 32884.3041<br>Inklinasi I = -29.20°; deklinasi D = -0.088°. Model A memberi I = -12.258°, jadi sumbu miring mengubah inklinasi cukup besar.</div>
+
+<h2><span>5</span>Data acuan IGRF</h2>
+<p>Medan IGRF penuh (derajat 13) dihitung paket <code>pyIGRF14</code> lewat <code>igrf_value(lat, lon, alt_km, tahun)</code>. Keluarannya D, I, H, X, Y, Z, F dalam derajat dan nT, lalu dibagi 1000 menjadi µT. Jika paket tidak terpasang, aplikasi memberi pesan dan (di desktop) memakai Model B sebagai pengganti dengan penanda sumber. Tahun 2020 dipilih agar sebanding dengan koefisien Model B. Paket ini memperlakukan lintang sebagai geodetik, sedangkan model kita geosentris; selisihnya kecil dibanding galat dipol.</p>
+
+<h2><span>6</span>Galat dan RMSE (validasi)</h2>
+<div class="eq">galat (%)  = (F_model − F_data) / F_data × 100
+RMSE       = √( rata-rata( (X_m−X_d)² + (Y_m−Y_d)² + (Z_m−Z_d)² ) )   [tiga komponen digabung]
+galat rata-rata = rata-rata |galat %|</div>
+<pre class="code">def analyze(df, t1, t2):
+    d = df.copy()
+    d[&quot;Model_A_uT&quot;] = model_a(d.Latitude, d.Altitude_km)[&quot;F&quot;]
+    d[&quot;Model_B_uT&quot;] = model_b(d.Latitude, d.Longitude, d.Altitude_km)[&quot;F&quot;]
+    for m in &quot;AB&quot;:
+        d[f&quot;Galat_{m}_pct&quot;] = (d[f&quot;Model_{m}_uT&quot;] - d.Total_uT) / d.Total_uT * 100
+    d[&quot;Kelas&quot;] = pd.cut(d.Total_uT, [-np.inf, t1, t2, np.inf], labels=KELAS, right=False).astype(str)
+    return d</pre>
+<div class="ex"><b>Contoh hitung RMSE (angka ilustrasi, bukan data nyata)</b>Selisih tiga komponen: 200, −150, 300 nT → RMSE = √((200² + 150² + 300²)/3) = <strong class="v">225.46 nT</strong>.</div>
+
+<h2><span>7</span>Regresi dipol (analisis lanjut)</h2>
+<p>Komponen X, Y, Z linear terhadap (g₁⁰, g₁¹, h₁¹), sehingga cukup diselesaikan dengan kuadrat terkecil: <code>[X; Y; Z] = A · [g₁⁰, g₁¹, h₁¹]</code>, koefisien dicari lewat <code>np.linalg.lstsq(A, data)</code>. Matriks desain dibentuk dari fungsi berikut:</p>
+<pre class="code">def design_matrix(lat, lon):
+    &quot;&quot;&quot;Matriks desain regresi linear: [X; Y; Z] = A @ [g10, g11, h11] (ketinggian 0).&quot;&quot;&quot;
+    th, la = np.radians(90.0 - lat), np.radians(lon)
+    cx = np.column_stack([-np.sin(th), np.cos(th) * np.cos(la), np.cos(th) * np.sin(la)])
+    cy = np.column_stack([np.zeros_like(th), np.sin(la), -np.cos(la)])
+    cz = -2 * np.column_stack([np.cos(th), np.sin(th) * np.cos(la), np.sin(th) * np.sin(la)])
+    return np.vstack([cx, cy, cz])</pre>
+<div class="eq">B₀ = √(g₁⁰² + g₁¹² + h₁¹²)
+sumbu miring = arccos(−g₁⁰ / B₀)
+lintang kutub geomagnetik = 90° − sumbu miring
+bujur kutub = atan2(h₁¹, g₁¹) + 180°
+momen dipol m = 4πR³B₀ / µ₀ = R³B₀ / 10⁻⁷</div>
+<div class="ex"><b>Contoh: koefisien IGRF-13</b>B₀ = 29805.9 nT ≈ 29,8 µT; sumbu miring = 9.41°; kutub geomagnetik ≈ 80.59° LU, -72.68° BT; m ≈ 7.71 × 10²² A·m².</div>
+
+<h2><span>8</span>Kelas medan dan Machine Learning (aplikasi desktop)</h2>
+<ul>
+<li><b>Kelas:</b> Lemah (F &lt; 35 µT), Sedang (35 ≤ F &lt; 50), Kuat (F ≥ 50). Batas dapat diubah di aplikasi dan hanyalah pengelompokan, bukan standar baku.</li>
+<li><b>Model:</b> <code>DecisionTreeClassifier(max_depth=4)</code> dengan fitur lintang, bujur, dan ketinggian.</li>
+<li><b>Pembagian data:</b> 80% latih dan 20% uji per kelas, acak dengan seed tetap (42).</li>
+<li><b>Pembanding:</b> <code>DummyClassifier</code> yang selalu menebak kelas terbanyak. Metrik: akurasi, F1 macro, laporan klasifikasi, confusion matrix, dan feature importance.</li>
+</ul>
+<div class="ex"><b>Contoh hasil (648 titik grid 10°, sumber Model B)</b>Akurasi data uji 0.862, F1 macro 0.851, baseline 0.431. Dengan data IGRF penuh angkanya akan berbeda.</div>
+<p class="note">Label kelas dihitung dari medan total, yang merupakan fungsi lokasi. Karena itu pohon hanya mengaproksimasi batas fisis, bukan menemukan pola baru. Nilai ML-nya ada pada perbandingan dengan baseline, bukan pada klaim akurasi absolut.</p>
+
+<h2><span>9</span>Algoritma dan alur data</h2>
+<div class="eq">1. Baca lintang, bujur, ketinggian; validasi rentang
+2. r = R + h;  f = (R/r)³
+3. Hitung B_H, B_Z, B, I (model A)
+4. Hitung X, Y, Z, F, I, D dari g₁⁰, g₁¹, h₁¹ (model B)
+5. Ambil data nyata IGRF untuk lokasi dan tahun yang sama
+6. Hitung galat (%) dan RMSE setiap model
+7. Regresi kuadrat terkecil untuk g₁⁰, g₁¹, h₁¹
+8. Tampilkan tabel, grafik, dan simpan ke CSV</div>
+<p>Web: <code>/api/save</code> (simpan CSV), <code>/api/history</code> (statistik CSV), <code>/api/compare</code> (model A dan B), <code>/api/places</code> (cari tempat, bandingkan dengan IGRF), <code>/api/analyze</code> (galat dan regresi dari data manual), <code>/api/status</code> (cek sistem).</p>
+
+<h2><span>10</span>Validasi dan interpretasi</h2>
+<ul>
+<li>Model A paling besar galatnya karena sumbu dianggap lurus dan bagian non-dipol diabaikan; model B lebih dekat karena sumbu miring diperhitungkan.</li>
+<li>Regresi (model C) hampir selalu paling kecil galatnya karena dicocokkan ke data yang sama, jadi bukan bukti lebih benar daripada IGRF.</li>
+<li>Penyimpangan terbesar biasanya di wilayah dengan anomali non-dipol, misalnya Atlantik Selatan.</li>
+<li>Jika sumber data tertulis Model B, RMSE model B bernilai 0 karena datanya dibuat dari model yang sama; angka itu tidak bermakna sebagai validasi.</li>
+</ul>
+
+<h2><span>11</span>Cara menjalankan dan demonstrasi</h2>
+<ul>
+<li><b>Web:</b> <code>pip install -r requirements.txt</code>, lalu <code>python main.py</code>, buka <code>http://127.0.0.1:5000</code>.</li>
+<li><b>Desktop:</b> masuk folder <code>desktop</code>, <code>pip install -r requirements-desktop.txt</code>, lalu <code>python GUI.py</code>.</li>
+<li><b>Alur demo:</b> hitung satu lokasi → lihat grafik dan globe → buka tab Penjelasan → tab Validasi vs IGRF (ketik beberapa kota) → baca RMSE → jalankan Decision Tree di aplikasi desktop.</li>
+</ul>
+<p class="eyebrow" style="margin-top:40px">Dokumentasi ini dibuat dari kode proyek; angka contoh dihitung langsung oleh fungsi yang sama.</p>
+</div></body></html>
