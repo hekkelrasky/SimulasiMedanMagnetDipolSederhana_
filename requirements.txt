@@ -1,4 +1,2 @@
-flask
 numpy
-pyIGRF14
-gunicorn
+matplotlib
