@@ -2294,6 +2294,14 @@ Reykjavik</textarea>
     camera.updateProjectionMatrix();
   };
   </script>
+<script>
+window.addEventListener('load', function () {
+  if (location.hash !== '#validasi' || !window.__showSim) return;
+  window.__showSim();
+  var tab = document.querySelector('[data-tab="analysis"]');
+  if (tab) { tab.click(); tab.scrollIntoView(); }
+});
+</script>
 </body>
 </html>
 """

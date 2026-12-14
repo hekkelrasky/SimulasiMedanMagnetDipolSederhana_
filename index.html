@@ -114,13 +114,13 @@ td:first-child { font: 500 12.5px var(--mono); text-transform: uppercase; letter
 
 <script>
 // ====== ISI DI SINI ======
-const APP_URL = "https://simulasimedanmagnet.pythonanywhere.com";;                          // alamat aplikasi Flask yang sedang berjalan
+const APP_URL = "https://simulasimedanmagnet.pythonanywhere.com";                          // alamat aplikasi Flask yang sedang berjalan
 const REPO    = "https://github.com/hekkelrasky/SimulasiMedanMagnetDipolSederhana_";    // repositori GitHub
 // =========================
 const CARDS = [
   { tag: "Simulasi", t: "Simulasi Interaktif", d: "Ubah lintang, bujur, dan ketinggian, lalu lihat kuat dan arah medan pada grafik 2D dan globe 3D.", b: "Buka simulasi →", app: true, primary: true },
   { tag: "Desktop", t: "Aplikasi Desktop (Windows)", d: "Versi .exe tanpa server: buat data grid dunia, analisis galat, Decision Tree, dan prediksi kelas medan.", b: "Unduh aplikasi →", href: REPO + "/releases/latest" },
-  { tag: "Validasi", t: "Seberapa Akurat Model Dipol?", d: "Ketik nama kota dan lihat selisih model dipol dengan data IGRF, lengkap dengan RMSE dan regresi.", b: "Uji model →", app: true },
+  { tag: "Validasi", t: "Seberapa Akurat Model Dipol?", d: "Ketik nama kota dan lihat selisih model dipol dengan data IGRF, lengkap dengan RMSE dan regresi.", b: "Uji model →", href: APP_URL + "/#validasi" },
   { tag: "Algoritma", t: "Diagram Alir Program", d: "Alur perhitungan medan dari input lokasi sampai hasil ditampilkan dan disimpan.", b: "Lihat flowchart →", href: "flowchart.jpg" },
   { tag: "Teori", t: "Rumus Model Dipol", d: "Persamaan komponen horizontal, vertikal, total, dan inklinasi, serta kaitannya dengan IGRF.", b: "Lihat rumus →", dlg: "dlg-teori" },
   { tag: "Kode", t: "Kode Program", d: "Python (Flask, NumPy) untuk perhitungan dan JavaScript (Three.js, Chart.js) untuk visualisasi.", b: "Buka repositori →", href: REPO },
