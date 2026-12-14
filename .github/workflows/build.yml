@@ -1,0 +1,20 @@
+name: Buat EXE
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/build.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-desktop.txt
+      - run: python -m PyInstaller --onefile --windowed --name AnalisisMedanMagnetBumi --hidden-import pyIGRF14 --hidden-import pyIGRF --collect-data pyIGRF14 GUI.py
+      - run: gh release create v1.0 dist/AnalisisMedanMagnetBumi.exe --title "Aplikasi Desktop v1.0" --notes "Aplikasi Windows"
+        env:
+          GH_TOKEN: ${{ github.token }}
