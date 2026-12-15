@@ -13,7 +13,7 @@ import core
 # ===================== IDENTITAS (ubah di sini) =====================
 JUDUL = "Simulasi Interaktif Medan Magnet Bumi: Model Dipol dan Validasi IGRF"
 MATKUL = "Proyek Algoritma dan Pemrograman · Program Studi Fisika · Kode B04"
-KELOMPOK = [("Ketua", "(isi nama ketua)"), ("Anggota", "(isi nama anggota 1)"), ("Anggota", "(isi nama anggota 2)")]
+KELOMPOK = [("Ketua", "(Christopher Alexander K)"), ("Anggota", "(Hekkel Rasky MF)"), ("Anggota", "(Ghaisan Naufal Arliansyah)"),  ("Anggota", "(Najib Ahmad Al-Ghifari)")]
 GITHUB = "https://github.com/hekkelrasky/SimulasiMedanMagnetDipolSederhana_"
 WEBSITE = "https://hekkelrasky.github.io/SimulasiMedanMagnetDipolSederhana_/"
 # ====================================================================
